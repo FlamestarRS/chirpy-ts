@@ -7,26 +7,13 @@ export function handlerValidateChirp(req: Request, res: Response) {
         body: string;
     };
 
-    let body = "";
+    const chirp: Chirp = req.body;
 
-    req.on("data", (chunk) => {
-        body += chunk;
-    });
-
-    let chirp: Chirp;
-    req.on("end", () => {
-        try {
-            chirp = JSON.parse(body);
-        } catch (error) {
-            respondWithError(res, 400, "Something went wrong");
-            return;
-        }
-        if (chirp.body.length > 140) {
-            respondWithError(res, 400, "Chirp is too long");
-            return
-        }
-        respondWithJSON(res, 200, {
-            valid: true,
-        });
+    if (chirp.body.length > 140) {
+        respondWithError(res, 400, "Chirp is too long");
+        return
+    }
+    respondWithJSON(res, 200, {
+        valid: true,
     });
 }

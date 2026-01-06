@@ -1,5 +1,5 @@
 import express from "express";
-import { handlerReadiness } from "./handler_readiness.js";
+import { handlerReadiness } from "./readiness.js";
 
 const app = express();
 const PORT = 8080;

@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { respondWithError, respondWithJSON } from "./json.js";
 import { ChildProcess } from "node:child_process";
 
-export function handlerValidateChirp(req: Request, res: Response) {
+export async function handlerValidateChirp(req: Request, res: Response) {
     type Chirp = {
         body: string;
     };
@@ -10,8 +10,7 @@ export function handlerValidateChirp(req: Request, res: Response) {
     const chirp: Chirp = req.body;
 
     if (chirp.body.length > 140) {
-        respondWithError(res, 400, "Chirp is too long");
-        return
+        throw new Error("Chirp is too long");
     }
 
     const cleanedBody = profanityCheck(chirp.body);

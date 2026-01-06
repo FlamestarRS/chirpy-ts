@@ -1,10 +1,12 @@
 import express from "express";
 import { handlerReadiness } from "./readiness.js";
+import { middlewareLogging } from "./middlewareLogging.js"
 
 const app = express();
 const PORT = 8080;
 
 app.use("/app", express.static("./src/app"));
+app.use(middlewareLogging);
 
 app.get("/healthz", handlerReadiness);
 

@@ -11,15 +11,17 @@ app.use("/app", middlewareMetricsInc, express.static("./src/app"));
 app.use(middlewareLogging);
 app.use(express.json());
 
-app.get("/api/healthz", handlerReadiness);
-app.get("/admin/metrics", handlerMetrics);
-app.post("/admin/reset", handlerReset);
-app.post("/api/validate_chirp", async (req, res, next) => {
-  try {
-    await handlerValidateChirp(req, res);
-  } catch (err) {
-    next(err);
-  }
+app.get("/api/healthz",  (req, res, next) => {
+  Promise.resolve(handlerReadiness(req, res)).catch(next);
+});
+app.get("/admin/metrics", (req, res, next) => {
+  Promise.resolve(handlerMetrics(req, res)).catch(next);
+});
+app.post("/admin/reset", (req, res, next) => {
+  Promise.resolve(handlerReset(req, res)).catch(next);
+});
+app.post("/api/validate_chirp", (req, res, next) => {
+  Promise.resolve(handlerValidateChirp(req, res)).catch(next);
 });
 
 app.use(errorHandler);

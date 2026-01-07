@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { respondWithError, respondWithJSON } from "./json.js";
+import { respondWithJSON } from "./json.js";
 import { ChildProcess } from "node:child_process";
 
 export async function handlerValidateChirp(req: Request, res: Response) {

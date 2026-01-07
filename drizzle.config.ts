@@ -1,11 +1,11 @@
 import { defineConfig } from "drizzle-kit";
-import { connectionString } from "./credentials.ts";
+import { config } from "./src/config"
 
 export default defineConfig({
   schema: "src/db/schema.ts",
-  out: "src/db",
+  out: "src/db/migrations",
   dialect: "postgresql",
   dbCredentials: {
-    url: connectionString,
+    url: config.dbConfig.dbURL,
   },
 });

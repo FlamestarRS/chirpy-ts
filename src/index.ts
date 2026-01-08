@@ -4,7 +4,7 @@ import { errorHandler, middlewareLogging, middlewareMetricsInc } from "./api/mid
 import { handlerMetrics, handlerReset} from "./api/metrics.js";
 import { handlerCreateChirp } from "./api/createChirp.js";
 import { handlerCreateUser } from "./api/createUser.js";
-import { handlerGetChirps } from "./api/getChirps.js";
+import { handlerGetChirp, handlerGetChirps } from "./api/getChirps.js";
 
 const app = express();
 const PORT = 8080;
@@ -21,6 +21,9 @@ app.get("/admin/metrics", (req, res, next) => {
 });
 app.get("/api/chirps", (req, res, next) => {
   Promise.resolve(handlerGetChirps(req, res)).catch(next);
+});
+app.get("/api/chirps/:chirpID", (req, res, next) => {
+  Promise.resolve(handlerGetChirp(req, res)).catch(next);
 });
 app.post("/admin/reset", (req, res, next) => {
   Promise.resolve(handlerReset(req, res)).catch(next);

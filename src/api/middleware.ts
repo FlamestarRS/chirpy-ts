@@ -14,7 +14,7 @@ export function middlewareLogging(req: Request, res: Response, next: NextFunctio
 }
 
 export function middlewareMetricsInc(req: Request, res: Response, next: NextFunction) {
-    config.fileServerHits += 1;
+    config.apiConfig.fileServerHits += 1;
     next();
 }
 

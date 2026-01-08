@@ -2,6 +2,7 @@ import type { MigrationConfig } from "drizzle-orm/migrator";
 
 type APIConfig = {
   fileServerHits: number;
+  platform: string;
 };
 
 type DBConfig = {
@@ -30,14 +31,15 @@ function envOrThrow(key: string) {
 
 const apiConfig: APIConfig = {
   fileServerHits: 0,
+  platform: envOrThrow("PLATFORM"),
 };
 
-const DBConfig: DBConfig = {
+const dbConfig: DBConfig = {
   dbURL: envOrThrow("DB_URL"),
   migrationConfig: migrationConfig,
 }
 
 export const config: Config = {
   apiConfig: apiConfig,
-  dbConfig: DBConfig,
+  dbConfig: dbConfig,
 }

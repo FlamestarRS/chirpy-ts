@@ -3,21 +3,12 @@ import { respondWithJSON } from "./json.js";
 import { ChildProcess } from "node:child_process";
 import * as errors from "../errors.js"
 
-export async function handlerValidateChirp(req: Request, res: Response) {
-    type Chirp = {
-        body: string;
-    };
-
-    const chirp: Chirp = req.body;
-
-    if (chirp.body.length > 140) {
+export async function handlerValidateChirp(message: string) {
+    if (message.length > 140) {
         throw new errors.BadRequestError("Chirp is too long. Max length is 140");
     }
-
-    const cleanedBody = profanityCheck(chirp.body);
-    respondWithJSON(res, 200, {
-        cleanedBody: cleanedBody,
-    });
+    const cleanedBody = profanityCheck(message);
+    return cleanedBody;
 }
 
 export function profanityCheck(message: string) {

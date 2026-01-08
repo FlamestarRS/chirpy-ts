@@ -2,7 +2,7 @@ import express from "express";
 import { handlerReadiness } from "./api/readiness.js";
 import { errorHandler, middlewareLogging, middlewareMetricsInc } from "./api/middleware.js"
 import { handlerMetrics, handlerReset} from "./api/metrics.js";
-import { handlerValidateChirp } from "./api/validateChirp.js";
+import { handlerCreateChirp } from "./api/createChirp.js";
 import { handlerCreateUser } from "./api/createUser.js";
 
 const app = express();
@@ -21,11 +21,11 @@ app.get("/admin/metrics", (req, res, next) => {
 app.post("/admin/reset", (req, res, next) => {
   Promise.resolve(handlerReset(req, res)).catch(next);
 });
-app.post("/api/validate_chirp", (req, res, next) => {
-  Promise.resolve(handlerValidateChirp(req, res)).catch(next);
-});
 app.post("/api/users", (req, res, next) => {
   Promise.resolve(handlerCreateUser(req, res)).catch(next);
+});
+app.post("/api/chirps", (req, res, next) => {
+  Promise.resolve(handlerCreateChirp(req, res)).catch(next);
 });
 
 app.use(errorHandler);

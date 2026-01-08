@@ -8,6 +8,13 @@
       "when": 1767803895504,
       "tag": "0000_low_cassandra_nova",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1767859471173,
+      "tag": "0001_foamy_stepford_cuckoos",
+      "breakpoints": true
     }
   ]
 }

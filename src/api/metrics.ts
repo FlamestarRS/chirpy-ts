@@ -20,4 +20,5 @@ export async function handlerReset(_: Request, res: Response) {
   config.apiConfig.fileServerHits = 0;
   await resetUsers();
   res.write("OK");
+  res.end();
 }

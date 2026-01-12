@@ -1,4 +1,3 @@
-import { UUID } from "node:crypto";
 import { db } from "../index.js";
 import { chirps } from "../schema.js";
 import { asc, eq } from "drizzle-orm";

@@ -1,13 +1,16 @@
 import { Request, Response } from "express";
-import { checkPasswordHash } from "../auth.js";
+import { checkPasswordHash } from "./auth.js";
 import { getUserByEmail } from "../db/queries/getUserByEmail.js";
 import * as errors from "../errors.js";
 import { respondWithJSON } from "./json.js";
+import { makeJWT } from "./jwt.js";
+import { config } from "../config.js";
 
 export async function handlerLogin(req: Request, res: Response) {
     type User = {
         password: string;
         email: string;
+        expiresInSeconds?: number;
     };
 
     const user: User = req.body;
@@ -22,10 +25,15 @@ export async function handlerLogin(req: Request, res: Response) {
         throw new errors.UnauthorizedError("Incorrect email or password");
     }
 
+    const expiresIn: number = user.expiresInSeconds && user.expiresInSeconds < 3600 ? user.expiresInSeconds : 3600;
+
+    const token = makeJWT(exists.id, expiresIn, config.secret);
+
     respondWithJSON(res, 200, {
         id: exists.id,
         createdAt: exists.createdAt,
         updatedAt: exists.updatedAt,
         email: exists.email,
+        token: token,
     });
 }

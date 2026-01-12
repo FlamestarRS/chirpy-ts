@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import * as errors from "../errors.js"
 import { respondWithJSON } from "./json.js";
 import { createUser } from "../db/queries/users.js";
-import { hashPassword } from "../auth.js";
+import { hashPassword } from "./auth.js";
 
 export async function handlerCreateUser(req: Request, res: Response) {
     type User = {

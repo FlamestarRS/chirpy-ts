@@ -13,6 +13,7 @@ type DBConfig = {
 type Config = {
   apiConfig: APIConfig;
   dbConfig: DBConfig;
+  secret: string;
 }
 
 const migrationConfig: MigrationConfig = {
@@ -42,4 +43,5 @@ const dbConfig: DBConfig = {
 export const config: Config = {
   apiConfig: apiConfig,
   dbConfig: dbConfig,
+  secret: envOrThrow("SECRET"),
 }

@@ -2,9 +2,11 @@ import { Request, Response } from "express";
 import * as errors from "../errors.js"
 import { respondWithJSON } from "./json.js";
 import { createUser } from "../db/queries/users.js";
+import { hashPassword } from "../auth.js";
 
 export async function handlerCreateUser(req: Request, res: Response) {
     type User = {
+        password: string;
         email: string;
     };
 
@@ -14,7 +16,17 @@ export async function handlerCreateUser(req: Request, res: Response) {
         throw new errors.BadRequestError("Malformed email address");
     }
 
-    const createdUser = await createUser({ email: user.email });
+    const hashed = await hashPassword(user.password);
+
+    const createdUser = await createUser({ 
+        email: user.email,
+        hashed_password: hashed,
+    });
+    
+    if (!createdUser) {
+        throw new Error("Could not create user");
+    }
+
     respondWithJSON(res, 201, {
         id: createdUser.id,
         createdAt: createdUser.createdAt,

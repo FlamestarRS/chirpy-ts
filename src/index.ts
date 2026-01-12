@@ -5,6 +5,7 @@ import { handlerMetrics, handlerReset} from "./api/metrics.js";
 import { handlerCreateChirp } from "./api/createChirp.js";
 import { handlerCreateUser } from "./api/createUser.js";
 import { handlerGetChirp, handlerGetChirps } from "./api/getChirps.js";
+import { handlerLogin } from "./api/login.js";
 
 const app = express();
 const PORT = 8080;
@@ -33,6 +34,9 @@ app.post("/api/users", (req, res, next) => {
 });
 app.post("/api/chirps", (req, res, next) => {
   Promise.resolve(handlerCreateChirp(req, res)).catch(next);
+});
+app.post("/api/login", (req, res, next) => {
+  Promise.resolve(handlerLogin(req, res)).catch(next);
 });
 
 app.use(errorHandler);

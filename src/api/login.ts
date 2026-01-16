@@ -5,12 +5,13 @@ import * as errors from "../errors.js";
 import { respondWithJSON } from "./json.js";
 import { makeJWT } from "./jwt.js";
 import { config } from "../config.js";
+import { makeRefreshToken } from "./makeRefreshToken.js";
+import { createRefreshToken } from "../db/queries/createRefreshToken.js";
 
 export async function handlerLogin(req: Request, res: Response) {
     type User = {
         password: string;
         email: string;
-        expiresInSeconds?: number;
     };
 
     const user: User = req.body;
@@ -25,9 +26,15 @@ export async function handlerLogin(req: Request, res: Response) {
         throw new errors.UnauthorizedError("Incorrect email or password");
     }
 
-    const expiresIn: number = user.expiresInSeconds && user.expiresInSeconds < 3600 ? user.expiresInSeconds : 3600;
+    const expiresIn = 3600;
 
     const token = makeJWT(exists.id, expiresIn, config.secret);
+    const refreshToken = makeRefreshToken();
+    createRefreshToken({
+        user_id: exists.id,
+        token: refreshToken,
+        expires_at: new Date(new Date().setDate(new Date().getDate() + 60)),
+    })
 
     respondWithJSON(res, 200, {
         id: exists.id,
@@ -35,5 +42,6 @@ export async function handlerLogin(req: Request, res: Response) {
         updatedAt: exists.updatedAt,
         email: exists.email,
         token: token,
+        refreshToken: refreshToken,
     });
 }

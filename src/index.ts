@@ -7,6 +7,7 @@ import { handlerCreateUser } from "./api/createUser.js";
 import { handlerGetChirp, handlerGetChirps } from "./api/getChirps.js";
 import { handlerLogin } from "./api/login.js";
 import { handlerRefresh, handlerRevoke } from "./api/refresh.js";
+import { handlerUpdateUser } from "./api/updateUser.js";
 
 const app = express();
 const PORT = 8080;
@@ -27,6 +28,7 @@ app.get("/api/chirps", (req, res, next) => {
 app.get("/api/chirps/:chirpID", (req, res, next) => {
   Promise.resolve(handlerGetChirp(req, res)).catch(next);
 });
+
 app.post("/admin/reset", (req, res, next) => {
   Promise.resolve(handlerReset(req, res)).catch(next);
 });
@@ -44,6 +46,10 @@ app.post("/api/refresh", (req, res, next) => {
 });
 app.post("/api/revoke", (req, res, next) => {
   Promise.resolve(handlerRevoke(req, res)).catch(next);
+});
+
+app.put("/api/users", (req, res, next) => {
+  Promise.resolve(handlerUpdateUser(req, res)).catch(next);
 });
 
 app.use(errorHandler);

@@ -3,15 +3,12 @@ import { getRefreshToken } from "../db/queries/getRefreshToken.js";
 import { UnauthorizedError } from "../errors.js";
 import { respondWithJSON } from "./json.js";
 import { revokeRefreshToken } from "../db/queries/revokeRefreshToken.js";
-import { makeJWT } from "./jwt.js";
+import { getBearerToken, makeJWT } from "./jwt.js";
 import { config } from "../config.js";
 
 export async function handlerRefresh(req: Request, res: Response) {
-    const auth = req.get("Authorization");
-    if (!auth) {
-        throw new UnauthorizedError("No auth token");
-    }
-    const verified = await getRefreshToken(auth.split(" ")[1]);
+    const auth = getBearerToken(req);
+    const verified = await getRefreshToken(auth);
     if (!verified || verified.revoked_at != null) {
         throw new UnauthorizedError("Invalid refresh token");
     }
@@ -24,11 +21,8 @@ export async function handlerRefresh(req: Request, res: Response) {
 }
 
 export async function handlerRevoke(req: Request, res: Response) {
-    const auth = req.get("Authorization");
-    if (!auth) {
-        throw new UnauthorizedError("No auth token");
-    }
-    const verified = await getRefreshToken(auth.split(" ")[1]);
+    const auth = getBearerToken(req);
+    const verified = await getRefreshToken(auth);
     if (!verified) {
         throw new UnauthorizedError("Invalid refresh token");
     }

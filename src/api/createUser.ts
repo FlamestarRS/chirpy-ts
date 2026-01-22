@@ -32,6 +32,7 @@ export async function handlerCreateUser(req: Request, res: Response) {
         createdAt: createdUser.createdAt,
         updatedAt: createdUser.updatedAt,
         email: createdUser.email,
+        isChirpyRed: createdUser.is_chirpy_red,
     });
 }
 

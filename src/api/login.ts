@@ -41,6 +41,7 @@ export async function handlerLogin(req: Request, res: Response) {
         createdAt: exists.createdAt,
         updatedAt: exists.updatedAt,
         email: exists.email,
+        isChirpyRed: exists.is_chirpy_red,
         token: token,
         refreshToken: refreshToken,
     });

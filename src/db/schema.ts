@@ -1,4 +1,4 @@
-import { pgTable, timestamp, varchar, uuid } from "drizzle-orm/pg-core";
+import { pgTable, timestamp, varchar, uuid, boolean } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -11,6 +11,8 @@ export const users = pgTable("users", {
   hashed_password: varchar("hashed_password", { length: 8000 })
     .notNull()
     .default("unset"),
+  is_chirpy_red: boolean()
+    .default(false),
 });
 
 export type NewUser = typeof users.$inferInsert;

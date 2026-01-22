@@ -9,6 +9,7 @@ import { handlerLogin } from "./api/login.js";
 import { handlerRefresh, handlerRevoke } from "./api/refresh.js";
 import { handlerUpdateUser } from "./api/updateUser.js";
 import { handlerDeleteChirp } from "./api/deleteChirp.js";
+import { handlerUpgradeUser } from "./api/upgradeUser.js";
 
 const app = express();
 const PORT = 8080;
@@ -47,6 +48,9 @@ app.post("/api/refresh", (req, res, next) => {
 });
 app.post("/api/revoke", (req, res, next) => {
   Promise.resolve(handlerRevoke(req, res)).catch(next);
+});
+app.post("/api/polka/webhooks", (req, res, next) => {
+  Promise.resolve(handlerUpgradeUser(req, res)).catch(next);
 });
 
 app.put("/api/users", (req, res, next) => {

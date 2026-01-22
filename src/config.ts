@@ -3,6 +3,7 @@ import type { MigrationConfig } from "drizzle-orm/migrator";
 type APIConfig = {
   fileServerHits: number;
   platform: string;
+  polkaKey: string;
 };
 
 type DBConfig = {
@@ -33,6 +34,7 @@ function envOrThrow(key: string) {
 const apiConfig: APIConfig = {
   fileServerHits: 0,
   platform: envOrThrow("PLATFORM"),
+  polkaKey: envOrThrow("POLKA_KEY"),
 };
 
 const dbConfig: DBConfig = {

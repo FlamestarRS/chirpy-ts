@@ -4,7 +4,7 @@ import { errorHandler, middlewareLogging, middlewareMetricsInc } from "./api/mid
 import { handlerMetrics, handlerReset} from "./api/metrics.js";
 import { handlerCreateChirp } from "./api/createChirp.js";
 import { handlerCreateUser } from "./api/createUser.js";
-import { handlerGetChirp, handlerGetChirps } from "./api/getChirps.js";
+import { handlerGetChirp, handlerGetChirps, handlerGetChirpsByAuthorID } from "./api/getChirps.js";
 import { handlerLogin } from "./api/login.js";
 import { handlerRefresh, handlerRevoke } from "./api/refresh.js";
 import { handlerUpdateUser } from "./api/updateUser.js";
